@@ -1,0 +1,33 @@
+{
+  "name": "secret-leak-scanner",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI + GitHub Action that finds leaked secrets (API keys, tokens, private keys) before they go public. Values always redacted.",
+  "license": "MIT",
+  "author": "MH Jubayer",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "secret-scan": "bin/secret-scan.js"
+  },
+  "main": "src/scanner.js",
+  "scripts": {
+    "test": "node --test",
+    "scan": "node bin/secret-scan.js ."
+  },
+  "keywords": [
+    "secret-scanning",
+    "security",
+    "github-actions",
+    "cli",
+    "devsecops",
+    "credentials"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}

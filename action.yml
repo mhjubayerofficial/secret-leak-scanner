@@ -1,0 +1,32 @@
+name: Secret Leak Scanner
+description: Fail CI when API keys, tokens or private keys are committed. Zero dependencies, values always redacted.
+author: MH Jubayer
+branding:
+  icon: lock
+  color: red
+inputs:
+  path:
+    description: File or directory to scan
+    required: false
+    default: .
+  fail-on:
+    description: Minimum severity that fails the job (low, medium, high, critical)
+    required: false
+    default: low
+  format:
+    description: Output format (text, json, markdown)
+    required: false
+    default: text
+  allowlist:
+    description: Path to allowlist file (default .secret-scan-allow in the repo root)
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Scan for leaked secrets
+      shell: bash
+      run: |
+        args=("${{ inputs.path }}" --format "${{ inputs.format }}" --fail-on "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.allowlist }}" ]; then args+=(--allowlist "${{ inputs.allowlist }}"); fi
+        node "${{ github.action_path }}/bin/secret-scan.js" "${args[@]}"
